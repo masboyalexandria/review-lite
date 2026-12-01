@@ -29,23 +29,23 @@ Every finding carries `file:line`, ranked red-first, with a machine-readable `li
 ```sh
 git clone https://github.com/masboyalexandria/review-lite.git
 cd review-lite
-node scripts/lite.mjs <dir-or-file> [more paths...] [--out <dir>]
+node skills/review-lite/scripts/lite.mjs <dir-or-file> [more paths...] [--out <dir>]
 ```
 
 Try the bundled examples:
 
 ```sh
-node scripts/lite.mjs examples/messy-app   # 🔴 RED — planted issues
-node scripts/lite.mjs examples/clean-app   # 🟢 GREEN — tidy + tested
+node skills/review-lite/scripts/lite.mjs skills/review-lite/examples/messy-app   # 🔴 RED — planted issues
+node skills/review-lite/scripts/lite.mjs skills/review-lite/examples/clean-app   # 🟢 GREEN — tidy + tested
 ```
 
-To use it as an agent skill, load `SKILL.md` into your agent (Claude Code and other `SKILL.md`-compatible agents) — the agent runs the scanner first, then reports the traffic light with evidence.
+To use it as an agent skill, load `skills/review-lite/SKILL.md` into your agent (Claude Code and other `SKILL.md`-compatible agents) — the agent runs the scanner first, then reports the traffic light with evidence.
 
 ## Real example results
 
 Verbatim runs of the bundled examples (1 December 2026):
 
-**`examples/messy-app` — 🔴 RED** (4 files, 665 lines scanned)
+**`skills/review-lite/examples/messy-app` — 🔴 RED** (4 files, 665 lines scanned)
 
 ```text
 Counts: secrets 1 · empty catches 1 · debug leftovers 4 · TODO/FIXME 2 · oversized files 1 · long functions 1 · missing test siblings 4 · large files 0
@@ -62,11 +62,11 @@ Top findings:
 
 Every planted issue was caught: the hardcoded credential (redacted — the fake demo value appears nowhere in any output), the empty catch, 3 `console.log`s + 1 `debugger`, a TODO and a FIXME, the 543-line file, the 80-line function, and zero tests.
 
-**`examples/clean-app` — 🟢 GREEN** — 2 files, 33 lines, zero findings. Short functions, a catch that rethrows with context, and a test sibling. (The test file's own `console.log` is correctly not counted: logging in tests is normal.)
+**`skills/review-lite/examples/clean-app` — 🟢 GREEN** — 2 files, 33 lines, zero findings. Short functions, a catch that rethrows with context, and a test sibling. (The test file's own `console.log` is correctly not counted: logging in tests is normal.)
 
 **A real production skill codebase — 🟡 YELLOW** — no red triggers, but a 95-line `main()` at `scripts/run.mjs:112` and one missing test sibling: exactly the notes a reviewer would otherwise spend their first minutes on. Yes, we ran it on our own code. It found things.
 
-Full verbatim outputs: [`examples/example-output.md`](examples/example-output.md).
+Full verbatim outputs: [`skills/review-lite/examples/example-output.md`](skills/review-lite/examples/example-output.md).
 
 ## Honest limits
 
