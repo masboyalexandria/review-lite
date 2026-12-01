@@ -1,6 +1,6 @@
 <img src="logo.png" width="120" alt="Review Lite logo">
 
-# Review Lite — 60-Second Pre-Review Scan
+# Code Review Lite — Catch Secrets Before You Commit
 
 **A 60-second traffic-light scan before the real review: secrets, empty catches, debug leftovers, TODOs, oversized files, long functions, missing tests — with `file:line` findings. Free, deterministic, no API key.**
 
@@ -8,18 +8,18 @@
 
 ## Get it on Agensi (free)
 
-Review Lite is a free agent skill on Agensi — one-click install for Claude Code and other AI agents:
+Code Review Lite is a free agent skill on Agensi — one-click install for Claude Code and other AI agents:
 
-**👉 https://www.agensi.io/r/MASBOY?to=/creators/masboyalexandria**
+**👉 https://www.agensi.io/r/MASBOY?to=/skills/code-review-lite-catch-secrets-before-you-commit**
 
 Links to Agensi on this page are affiliate links — if you join through them, I earn a commission on purchases for 6 months at no extra cost to you.
 
 
-*(The direct listing link will be added here as soon as the listing finishes review. This repo contains the full skill source — clone it and run it today.)*
+*(This repo contains the full skill source — clone it and run it today.)*
 
 ## What it does
 
-Reviewers waste their first minutes on the same mechanical problems: a leftover `console.log`, a `catch {}` that swallows errors, a TODO from March, a 900-line file with no test. Review Lite finds those in about a second and gives you a traffic light:
+Reviewers waste their first minutes on the same mechanical problems: a leftover `console.log`, a `catch {}` that swallows errors, a TODO from March, a 900-line file with no test. Code Review Lite finds those in about a second and gives you a traffic light:
 
 - 🔴 **RED — fix before merge:** a secret-pattern hit (reported by type + location only, values never stored or printed) or an empty/swallowing catch block.
 - 🟡 **YELLOW — worth a look:** debug leftovers, TODO/FIXME markers, files over 500 lines, functions over 60 lines, source files without test siblings, files over 1 MB.
@@ -77,7 +77,7 @@ This is a pattern scan, not a review. It cannot judge correctness, logic bugs, o
 
 ## Pro version: Code Review Pro ($14.99)
 
-Want the deep pass? **Code Review Pro** does the evidence-first correctness review — findings proven with reproduction steps, injection-path analysis, and regression tests written against each finding. Run Review Lite for the 60-second quick wins; run Pro when the merge matters. Find it on the creator profile: https://www.agensi.io/r/MASBOY?to=/creators/masboyalexandria
+Want the deep pass? **Code Review Pro** does the evidence-first correctness review — findings proven with reproduction steps, injection-path analysis, and regression tests written against each finding. Run Code Review Lite for the 60-second quick wins; run Pro when the merge matters. Get it on Agensi: https://www.agensi.io/r/MASBOY?to=/skills/code-review-pro-blockers-risks-and-nits-line-by-line
 
 ## License
 
