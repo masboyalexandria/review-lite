@@ -1,0 +1,141 @@
+{
+  "tool": "Review Lite",
+  "version": "1.0.0",
+  "targets": [
+    "/home/hatch/workspace/agensi-review-lite/review-lite/examples/messy-app"
+  ],
+  "trafficLight": "red",
+  "rule": "red = any secret-pattern hit or empty/swallowing catch; yellow = debug leftovers (test files excluded), TODO/FIXME, oversized file (>500 lines), long function (>60 lines), missing test sibling, large file (>1MB), or zero files scanned; green = none of these",
+  "scanned": {
+    "files": 4,
+    "totalLines": 665
+  },
+  "counts": {
+    "secrets": 1,
+    "emptyCatches": 1,
+    "debugLeftovers": 4,
+    "todos": 2,
+    "oversizedFiles": 1,
+    "longFunctions": 1,
+    "missingTests": 4,
+    "largeFiles": 0
+  },
+  "topFindings": [
+    {
+      "severity": "red",
+      "text": "Possible Stripe live secret key at src/config.js:3 (value redacted — rotate it if real)"
+    },
+    {
+      "severity": "red",
+      "text": "empty catch block at src/app.js:20 — errors disappear silently"
+    },
+    {
+      "severity": "yellow",
+      "text": "Oversized file src/reports.js (543 lines)"
+    },
+    {
+      "severity": "yellow",
+      "text": "Long function handleOrder() at src/handler.js:3 (80 lines)"
+    },
+    {
+      "severity": "yellow",
+      "text": "4 debug leftover(s) in src/app.js (first at line 4)"
+    },
+    {
+      "severity": "yellow",
+      "text": "2 TODO/FIXME marker(s) in src/app.js (first at line 21)"
+    },
+    {
+      "severity": "yellow",
+      "text": "4 source file(s) without a test sibling: src/app.js, src/config.js, src/handler.js, src/reports.js"
+    }
+  ],
+  "findings": {
+    "secrets": [
+      {
+        "file": "src/config.js",
+        "line": 3,
+        "type": "Stripe live secret key"
+      }
+    ],
+    "debugLeftovers": [
+      {
+        "file": "src/app.js",
+        "line": 4,
+        "type": "console.log"
+      },
+      {
+        "file": "src/app.js",
+        "line": 5,
+        "type": "debugger statement"
+      },
+      {
+        "file": "src/app.js",
+        "line": 12,
+        "type": "console.log"
+      },
+      {
+        "file": "src/app.js",
+        "line": 30,
+        "type": "console.log"
+      }
+    ],
+    "todos": [
+      {
+        "file": "src/app.js",
+        "line": 21,
+        "kind": "TODO"
+      },
+      {
+        "file": "src/app.js",
+        "line": 27,
+        "kind": "FIXME"
+      }
+    ],
+    "oversizedFiles": [
+      {
+        "file": "src/reports.js",
+        "lines": 543
+      }
+    ],
+    "longFunctions": [
+      {
+        "file": "src/handler.js",
+        "name": "handleOrder",
+        "line": 3,
+        "lines": 80
+      }
+    ],
+    "emptyCatches": [
+      {
+        "file": "src/app.js",
+        "line": 20,
+        "kind": "empty catch block"
+      }
+    ],
+    "missingTests": [
+      {
+        "file": "src/app.js"
+      },
+      {
+        "file": "src/config.js"
+      },
+      {
+        "file": "src/handler.js"
+      },
+      {
+        "file": "src/reports.js"
+      }
+    ],
+    "largeFiles": [],
+    "readErrors": []
+  },
+  "walkErrors": [],
+  "honestLimits": [
+    "Pattern scan only — it cannot judge correctness, logic bugs, or design.",
+    "Secret patterns are heuristics: a hit means 'looks like a credential', not proof; a miss does not prove none exist. Values are never stored or printed.",
+    "Function-length and catch checks are heuristics (brace tracking); treat them as smells to inspect, not verdicts.",
+    "Missing-test detection looks for conventional sibling test files only.",
+    "Deep correctness review, injection-path analysis, and regression tests are what Code Review Pro covers."
+  ]
+}

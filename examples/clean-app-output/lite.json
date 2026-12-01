@@ -1,0 +1,43 @@
+{
+  "tool": "Review Lite",
+  "version": "1.0.0",
+  "targets": [
+    "/home/hatch/workspace/agensi-review-lite/review-lite/examples/clean-app"
+  ],
+  "trafficLight": "green",
+  "rule": "red = any secret-pattern hit or empty/swallowing catch; yellow = debug leftovers (test files excluded), TODO/FIXME, oversized file (>500 lines), long function (>60 lines), missing test sibling, large file (>1MB), or zero files scanned; green = none of these",
+  "scanned": {
+    "files": 2,
+    "totalLines": 33
+  },
+  "counts": {
+    "secrets": 0,
+    "emptyCatches": 0,
+    "debugLeftovers": 0,
+    "todos": 0,
+    "oversizedFiles": 0,
+    "longFunctions": 0,
+    "missingTests": 0,
+    "largeFiles": 0
+  },
+  "topFindings": [],
+  "findings": {
+    "secrets": [],
+    "debugLeftovers": [],
+    "todos": [],
+    "oversizedFiles": [],
+    "longFunctions": [],
+    "emptyCatches": [],
+    "missingTests": [],
+    "largeFiles": [],
+    "readErrors": []
+  },
+  "walkErrors": [],
+  "honestLimits": [
+    "Pattern scan only — it cannot judge correctness, logic bugs, or design.",
+    "Secret patterns are heuristics: a hit means 'looks like a credential', not proof; a miss does not prove none exist. Values are never stored or printed.",
+    "Function-length and catch checks are heuristics (brace tracking); treat them as smells to inspect, not verdicts.",
+    "Missing-test detection looks for conventional sibling test files only.",
+    "Deep correctness review, injection-path analysis, and regression tests are what Code Review Pro covers."
+  ]
+}

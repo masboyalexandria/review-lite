@@ -1,0 +1,63 @@
+{
+  "tool": "Review Lite",
+  "version": "1.0.0",
+  "targets": [
+    "/home/hatch/workspace/agensi-yield-snapshot/yield-snapshot"
+  ],
+  "trafficLight": "yellow",
+  "rule": "red = any secret-pattern hit or empty/swallowing catch; yellow = debug leftovers (test files excluded), TODO/FIXME, oversized file (>500 lines), long function (>60 lines), missing test sibling, large file (>1MB), or zero files scanned; green = none of these",
+  "scanned": {
+    "files": 4,
+    "totalLines": 338
+  },
+  "counts": {
+    "secrets": 0,
+    "emptyCatches": 0,
+    "debugLeftovers": 0,
+    "todos": 0,
+    "oversizedFiles": 0,
+    "longFunctions": 1,
+    "missingTests": 1,
+    "largeFiles": 0
+  },
+  "topFindings": [
+    {
+      "severity": "yellow",
+      "text": "Long function main() at scripts/run.mjs:112 (95 lines)"
+    },
+    {
+      "severity": "yellow",
+      "text": "1 source file(s) without a test sibling: scripts/run.mjs"
+    }
+  ],
+  "findings": {
+    "secrets": [],
+    "debugLeftovers": [],
+    "todos": [],
+    "oversizedFiles": [],
+    "longFunctions": [
+      {
+        "file": "scripts/run.mjs",
+        "name": "main",
+        "line": 112,
+        "lines": 95
+      }
+    ],
+    "emptyCatches": [],
+    "missingTests": [
+      {
+        "file": "scripts/run.mjs"
+      }
+    ],
+    "largeFiles": [],
+    "readErrors": []
+  },
+  "walkErrors": [],
+  "honestLimits": [
+    "Pattern scan only — it cannot judge correctness, logic bugs, or design.",
+    "Secret patterns are heuristics: a hit means 'looks like a credential', not proof; a miss does not prove none exist. Values are never stored or printed.",
+    "Function-length and catch checks are heuristics (brace tracking); treat them as smells to inspect, not verdicts.",
+    "Missing-test detection looks for conventional sibling test files only.",
+    "Deep correctness review, injection-path analysis, and regression tests are what Code Review Pro covers."
+  ]
+}
