@@ -10,7 +10,10 @@
 
 Review Lite is a free agent skill on Agensi — one-click install for Claude Code and other AI agents:
 
-**👉 https://www.agensi.io/creators/masboyalexandria**
+**👉 https://www.agensi.io/r/MASBOY?to=/creators/masboyalexandria**
+
+Links to Agensi on this page are affiliate links — if you join through them, I earn a commission on purchases for 6 months at no extra cost to you.
+
 
 *(The direct listing link will be added here as soon as the listing finishes review. This repo contains the full skill source — clone it and run it today.)*
 
@@ -74,7 +77,7 @@ This is a pattern scan, not a review. It cannot judge correctness, logic bugs, o
 
 ## Pro version: Code Review Pro ($14.99)
 
-Want the deep pass? **Code Review Pro** does the evidence-first correctness review — findings proven with reproduction steps, injection-path analysis, and regression tests written against each finding. Run Review Lite for the 60-second quick wins; run Pro when the merge matters. Find it on the creator profile: https://www.agensi.io/creators/masboyalexandria
+Want the deep pass? **Code Review Pro** does the evidence-first correctness review — findings proven with reproduction steps, injection-path analysis, and regression tests written against each finding. Run Review Lite for the 60-second quick wins; run Pro when the merge matters. Find it on the creator profile: https://www.agensi.io/r/MASBOY?to=/creators/masboyalexandria
 
 ## License
 
