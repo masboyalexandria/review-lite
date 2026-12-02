@@ -6,16 +6,16 @@
 
 **Free · Zero dependencies · Node 22+ · Fully offline**
 
-## Get it on Agensi (free)
+## Run it free on Agensi
 
-Code Review Lite is a free agent skill on Agensi — one-click install for Claude Code and other AI agents:
+**Run it free on Agensi: https://www.agensi.io/skills/code-review-lite-catch-secrets-before-you-commit**
 
-**👉 https://www.agensi.io/r/MASBOY?to=/skills/code-review-lite-catch-secrets-before-you-commit**
+Code Review Lite is a free agent skill on Agensi. Connect your AI agent to Agensi once via MCP, then ask your agent to run Code Review Lite — no local install needed.
 
-Links to Agensi on this page are affiliate links — if you join through them, I earn a commission on purchases for 6 months at no extra cost to you.
+Affiliate link to the same listing: https://www.agensi.io/r/MASBOY?to=/skills/code-review-lite-catch-secrets-before-you-commit
+Affiliate link — I earn a share if you buy through it. Links to Agensi on this page are affiliate links — if you join through them, I earn a commission on purchases for 6 months at no extra cost to you.
 
-
-*(This repo contains the full skill source — clone it and run it today.)*
+*(This repo is the public demo/showcase. To run the skill with your agent, use the Agensi listing above; the tool below also runs standalone from this repo.)*
 
 ## What it does
 
@@ -26,6 +26,20 @@ Reviewers waste their first minutes on the same mechanical problems: a leftover 
 - 🟢 **GREEN — clean by this scan:** none of the above.
 
 Every finding carries `file:line`, ranked red-first, with a machine-readable `lite.json` for tooling. The scan is deterministic (same code in, same report out), runs offline with zero dependencies, and records per-file read errors instead of silently skipping them. Scanning zero files reports "no files were scanned" — unscanned code is never called clean.
+
+## Install as an agent skill
+
+```sh
+npx skills add masboyalexandria/review-lite
+```
+
+Or with the GitHub CLI:
+
+```sh
+gh skill install masboyalexandria/review-lite
+```
+
+Prefer zero setup? Run it free on Agensi instead — see the link at the top.
 
 ## Quick start
 

@@ -1,6 +1,6 @@
 ---
 name: review-lite
-description: A 60-second deterministic pre-review scan — traffic-light summary (red/yellow/green) over secrets, empty catches, debug leftovers, TODOs, oversized files, long functions, and missing tests. Free quick wins before the real review.
+description: "A 60-second deterministic pre-review scan — traffic-light summary (red/yellow/green) over secrets, empty catches, debug leftovers, TODOs, oversized files, long functions, and missing tests. Free quick wins before the real review."
 license: MIT
 ---
 
