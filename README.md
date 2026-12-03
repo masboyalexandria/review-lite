@@ -1,6 +1,6 @@
 <img src="logo.png" width="120" alt="Review Lite logo">
 
-# Code Review Lite — Catch Secrets Before You Commit
+# Code Review Lite: Catch the Bug Your PR Missed
 
 **A 60-second traffic-light scan before the real review: secrets, empty catches, debug leftovers, TODOs, oversized files, long functions, missing tests — with `file:line` findings. Free, deterministic, no API key.**
 
@@ -8,14 +8,18 @@
 
 ## Run it free on Agensi
 
-**Run it free on Agensi: https://www.agensi.io/skills/code-review-lite-catch-secrets-before-you-commit**
+**Run it free on Agensi: https://www.agensi.io/skills/code-review-lite-catch-the-bug-your-pr-missed**
 
 Code Review Lite is a free agent skill on Agensi. Connect your AI agent to Agensi once via MCP, then ask your agent to run Code Review Lite — no local install needed.
 
-Affiliate link to the same listing: https://www.agensi.io/r/MASBOY?to=/skills/code-review-lite-catch-secrets-before-you-commit
+Affiliate link to the same listing: https://www.agensi.io/r/MASBOY?to=/skills/code-review-lite-catch-the-bug-your-pr-missed
 Affiliate link — I earn a share if you buy through it. Links to Agensi on this page are affiliate links — if you join through them, I earn a commission on purchases for 6 months at no extra cost to you.
 
 *(This repo is the public demo/showcase. To run the skill with your agent, use the Agensi listing above; the tool below also runs standalone from this repo.)*
+
+## Proof on a real PR
+
+Run on [ragleap-core PR #1666](https://github.com/ragleap/ragleap-core/pull/1666) (a fix for silently swallowed audit failures): on the pre-PR code Lite flagged all 4 silent error-swallows RED in under a second — the exact bug class the PR fixes. On the PR's own code, 3 were gone — and Lite still caught 1 remaining `except: pass` at `core/agent_loop.py:663` that the PR didn't touch. That's the point of a pre-flight scan: it reads every line, including the ones the fix missed.
 
 ## What it does
 
